@@ -48,6 +48,39 @@ The prototype is powered via **USB Type-C** and integrates five **4.7 kΩ (0.25 
 | **Button `DOWN`** | Active-Low Switch | **`GP27`** | External **`R5 = 4.7 kΩ`** pull-up + internal `Pull.UP` |
 
 ---
+## 📊 System Architecture & Game Loop Diagram
+
+### 1. Hardware Block Diagram (`RP2040-Zero` Connections)
+
+```mermaid
+flowchart LR
+    USB[USB Type-C 5V / Data] --> MCU[Waveshare RP2040-Zero<br/>Dual-Core M0+ @ 133 MHz]
+    MCU -- "I2C0: GP8 (SDA), GP9 (SCL)<br/>+ 4.7k Pull-ups & GP10 (RST)" --> OLED[OLED 128x32<br/>SSD1306 Display]
+    BTN_UP[Button UP<br/>GP29 + 4.7k Pull-up] --> MCU
+    BTN_OK[Button OK<br/>GP28 + 4.7k Pull-up] --> MCU
+    BTN_DN[Button DOWN<br/>GP27 + 4.7k Pull-up] --> MCU
+    MCU -- "GP14 (PWM / Bit-Bang)" --> BUZ[Piezo Buzzer SG1<br/>F/BC35]
+```
+
+### 2. Gameplay State Machine (`main.py`)
+
+```mermaid
+flowchart TD
+    START([Power On / Boot main.py]) --> INIT[Init I2C0 0x3C, displayio Group,<br/>Buttons GP27-GP29 & Buzzer GP14]
+    INIT --> SPLASH[Display 'PETRIOT' Splash Screen<br/>3 Seconds]
+    SPLASH --> SPAWN[Spawn City Skyline 3x TOWN_POINTS,<br/>Missile, 3x Drones & Patriot Sight]
+    SPAWN --> MOVE[Move Missile & Drones Left-to-Right<br/>with Random Y Turbulence]
+    MOVE --> SOUND[Play Buzzer Pulse Sequence on GP14]
+    SOUND --> INPUT{Read UP / DOWN<br/>Buttons GP29 / GP27}
+    INPUT -- "UP / DOWN" --> AIM[Move Patriot Sight Vertically]
+    INPUT -- "None" --> HIT{Target Reached<br/>Interceptor Zone?}
+    AIM --> HIT
+    HIT -- "No (i < 115)" --> MOVE
+    HIT -- "Yes (i >= 115)" --> BOOM[Mask Target & Scatter 10 Explosion Pixels<br/>0.5 Seconds]
+    BOOM --> WIN[Clear Polygons & Display<br/>'ГЕРОЯМ СЛАВА!' 3 Seconds]
+    WIN --> SPLASH
+```
+
 
 ## 🔍 Software Architecture & Technical Breakdown
 
