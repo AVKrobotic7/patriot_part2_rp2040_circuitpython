@@ -1,6 +1,6 @@
 # 🛡️🚀 PATRIOT (Part 2) — Vector Air-Defense Arcade & Racing Prototype for RP2040-Zero (OLED 128×32)
 
-**Author:** Oleksii Volodymyrovych Kravchenko (**AVKROBOTICS**)  
+**Author:**  (**AVKROBOTICS**)  
 **Date:** March 30, 2024 | Kyiv, Ukraine  
 **Platform:** Waveshare **RP2040-Zero** (Dual-Core Arm Cortex-M0+ @ 133 MHz, 264 KB SRAM, 2 MB Flash) + **OLED 128×32** (SSD1306 I2C) + Piezo Buzzer & Tactile Controls
 
