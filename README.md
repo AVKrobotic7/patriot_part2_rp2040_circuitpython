@@ -20,7 +20,7 @@
 
 To conserve SRAM and maximize frame rate over the I2C bus on the tiny `128×32` monochrome OLED, the game uses **CircuitPython `displayio` vector polygons** (`adafruit_display_shapes.polygon.Polygon`) instead of heavy full-screen bitmaps.
 
-### 🎮 Gameplay Scenario (`main.py`)
+### 🎮 Gameplay Scenario (`main.py = rename the filename of the first game raicing.py// and the filename of the second game star3_41.py`)
 1. **Splash Screen:** Clears the display (`group.pop()`) and renders the title **`"PETRIOT"`** for 3 seconds.
 2. **City Skyline & Incoming Threats:**
    * Renders a multi-segment city skyline (`town`, `town2`, `town3`) along the bottom of the screen using overlapping `TOWN_POINTS` vector polygons.
