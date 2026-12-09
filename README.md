@@ -11,8 +11,9 @@
 | Full Electrical Schematic (`RP2040-Zero` + `OLED 128×32` + Controls + Buzzer) | Assembled Prototype (`70×90 mm` Perfboard with Acrylic Shield) |
 | :---: | :---: |
 | ![PATRIOT Part 2 Schematic](docs/patriot2_schematic.png) | ![Assembled Hardware Board](docs/patriot2_board.png) |
+
 | Scene 1: A missile is coming in; it must be shot down. | Scene 2: obstacle-course car race | 
-| :---: | :---: | 
+| :---: | :---: |
 | ![Gameplay Screen 1](docs/console_demo1.png) | ![Gameplay Screen 2](docs/console_demo2.png) |
 ---
 
